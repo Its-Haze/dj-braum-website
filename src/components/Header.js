@@ -13,7 +13,8 @@ const Header = () => {
           <a href="#about" className="hover:text-purple-300 transition duration-300">About</a>
           <a href="#features" className="hover:text-purple-300 transition duration-300">Features</a>
         </nav>
-        <div>
+        <div className="flex space-x-3">
+          <a href="https://discord.com/api/oauth2/authorize?client_id=939307188072116305&permissions=8&scope=bot" target="_blank" rel="noopener noreferrer" className="bg-purple-500 text-white py-2 px-4 rounded hover:bg-purple-700 transition duration-300">Invite to Discord</a>
           <a href="https://top.gg/bot/939307188072116305" target="_blank" rel="noopener noreferrer" className="bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-700 transition duration-300">Vote</a>
         </div>
       </div>

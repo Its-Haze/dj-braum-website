@@ -6,7 +6,7 @@ export function InviteButton({ size, className = "" }: { size?: "sm" | "lg"; cla
   return (
     <a href={links.invite} className={`glass-btn invite ${size ? `glass-btn--${size}` : ""} ${className}`}>
       {small ? <PlusIcon /> : <DiscordIcon />}
-      {small ? "Add" : "Add to Discord"}
+      {small ? "Invite" : "Add to Discord"}
       {small ? <span className="sr-only"> DJ Braum to Discord</span> : null}
     </a>
   );

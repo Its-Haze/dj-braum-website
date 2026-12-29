@@ -913,10 +913,10 @@ h2.display {
   margin: -6px 0 24px;
 }
 
-/* Haze's other apps */
+/* Haze's other projects */
 .suite {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   margin-top: 32px;
 }
@@ -930,6 +930,9 @@ h2.display {
     transform 0.5s var(--ease),
     box-shadow 0.5s var(--ease);
 }
+.suite-card[data-tone="odyle"] {
+  background: light-dark(#dcedfb, #14283a);
+}
 .suite-card[data-tone="league"] {
   background: light-dark(#e0e7fb, #1c2440);
 }
@@ -942,11 +945,16 @@ h2.display {
 }
 .suite-shot {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
   place-items: center;
-  height: 200px;
+  height: 230px;
   padding: 16px;
   border-radius: 20px;
   background: radial-gradient(70% 80% at 50% 110%, #2f7f8c, transparent 70%), #10262b;
+}
+[data-tone="odyle"] .suite-shot {
+  background: radial-gradient(70% 80% at 50% 110%, #2f86c4, transparent 70%), #0f2030;
 }
 [data-tone="league"] .suite-shot {
   background: radial-gradient(70% 80% at 50% 110%, #4a62b8, transparent 70%), #151c33;
@@ -955,7 +963,8 @@ h2.display {
   background: radial-gradient(70% 80% at 50% 110%, #a34a4c, transparent 70%), #2c1a20;
 }
 .suite-shot > img,
-.mini {
+.mini,
+.lookup {
   width: auto;
   max-width: 100%;
   height: auto;
@@ -966,6 +975,35 @@ h2.display {
 }
 .suite-card:hover .suite-shot > * {
   transform: scale(1.03);
+}
+.lookup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 380px;
+  padding: 10px 10px 10px 16px;
+  border-radius: 999px;
+  background: #fff;
+  color: #686863;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.lookup span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lookup i {
+  font-style: normal;
+}
+.lookup b {
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: #141413;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 550;
 }
 .mini {
   display: flex;
@@ -1488,6 +1526,15 @@ h2.display {
   }
   .segmented span {
     padding: 9px 13px;
+  }
+  .lookup {
+    font-size: 14px;
+  }
+  .lookup i {
+    display: none;
+  }
+  .suite-shot {
+    height: 200px;
   }
   .site-footer {
     grid-template-columns: repeat(2, minmax(0, 1fr));

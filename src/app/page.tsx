@@ -23,6 +23,7 @@ const suite = [
   { name: "League RPC", text: "Your skin, rank and KDA on Discord.", href: links.leagueRpc, tone: "league" },
   { name: "Valorant RPC", text: "Your agent, rank and score.", href: links.valorantRpc, tone: "valorant", shot: { src: "/suite/valorant-in_match_showcase.png", width: 470, height: 163 } },
   { name: "Aion RPC", text: "Your character, class and dungeon.", href: links.aionRpc, tone: "aion", shot: { src: "/suite/aion-status.png", width: 940, height: 326 } },
+  { name: "Odyle", text: "Which AION 2 gear lines to keep and swap.", href: links.odyle, tone: "odyle" },
 ];
 
 const structuredData = {
@@ -118,7 +119,7 @@ export default function Home() {
 
       <section className="block">
         <RevealWords text="More I've made" className="display" />
-        <p className="section-note">Free Windows apps that show your game on your Discord profile.</p>
+        <p className="section-note">Three free apps that show your game on Discord, and a site for AION 2 gear.</p>
         <div className="suite">
           {suite.map((s, i) => (
             <Reveal key={s.name} variant="tilt" delay={i * 90}>
@@ -126,6 +127,14 @@ export default function Home() {
                 <span className="suite-shot">
                   {s.shot ? (
                     <Image {...s.shot} alt="" />
+                  ) : s.tone === "odyle" ? (
+                    <span className="lookup" aria-hidden>
+                      <Image src="/suite/odyle.svg" alt="" width={34} height={34} unoptimized />
+                      <span>Character name</span>
+                      <b>
+                        Find<i> character</i>
+                      </b>
+                    </span>
                   ) : (
                     <span className="mini" aria-hidden>
                       <Image src="/suite/yuumi.webp" alt="" width={128} height={128} />

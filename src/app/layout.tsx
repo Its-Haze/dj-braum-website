@@ -1,0 +1,40 @@
+import type { Metadata, Viewport } from "next";
+import Script from "next/script";
+import "@fontsource-variable/mona-sans/wdth.css";
+import "./globals.css";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import { links } from "@/content/site";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(links.site),
+  title: "DJ Braum",
+  authors: [{ name: "Haze", url: "https://haze.sh" }],
+  twitter: { card: "summary_large_image" },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#111113" },
+  ],
+};
+
+// Follows the system until someone uses the toggle. Runs before the first paint, so dark never flashes white.
+const theme = `(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: theme }} />
+      </head>
+      <body>
+        <SiteHeader />
+        <main>{children}</main>
+        <SiteFooter />
+        <Script src="https://cloud.umami.is/script.js" data-website-id="780bfb04-c079-45db-a972-c1b2cc3f9ddb" data-domains="braum.haze.sh" />
+      </body>
+    </html>
+  );
+}
